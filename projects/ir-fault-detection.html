@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrared fault detection on circuit boards · Shashwat Sharma</title>
+<meta name="description" content="A compact neural network classifies simulated thermal images with 92.6% accuracy, or 77.2% on board designs it never saw.">
+<meta name="theme-color" content="#060a13">
+<meta name="darkreader-lock">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Infrared fault detection on circuit boards · Shashwat Sharma">
+<meta property="og:description" content="A compact neural network classifies simulated thermal images with 92.6% accuracy, or 77.2% on board designs it never saw.">
+<!-- WHEN HOSTED: put your full address in front of the image path below, e.g. https://yourname.github.io/assets/images/og-image.jpg -->
+<meta property="og:image" content="../assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap"><a class="name" href="../index.html">Shashwat Sharma</a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links"><a href="../index.html#work">Selected Work</a><a href="../index.html#projects">Project Index</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a class="btn sm" data-resume href="../assets/docs/Shashwat_Sharma_Resume.pdf" download>Download résumé</a><i class="ind" aria-hidden="true"></i></div></div><div id="prog"></div></nav>
+<header class="hero dh" id="top"><div class="dh-art a-ir-fault-detection" aria-hidden="true"><img src="../assets/images/ir-cam.webp" width="190" height="190" alt="" decoding="async"></div><div class="wrap">
+ <p class="crumb"><a href="../index.html#work">Selected work</a></p>
+ <h1>Infrared fault detection on circuit boards</h1>
+ <div class="dm"><div><p class="sum">A compact neural network classifies simulated thermal images with 92.6% accuracy, or 77.2% on board designs it never saw.</p><p class="warn"><b>Simulated data.</b> These results use simulated thermal images and require validation on real infrared-camera data.</p></div>
+ <dl class="rows"><div><dt>Project</dt><dd>Group project, UME521, 2026</dd></div><div><dt>Role</dt><dd><b>Project originator</b></dd></div><div><dt>Contribution</dt><dd>The project idea and its outline. Data, models and testing were group work.</dd></div><div><dt>Tools</dt><dd>PyTorch, scikit-learn, Grad-CAM</dd></div></dl></div>
+</div></header>
+<main class="detail case" id="main"><div class="wrap">
+ <nav class="toc2" aria-label="On this page"><ul class="on"><li><a href="#requirements">Requirements</a></li><li><a href="#data">Generating the data</a></li><li><a href="#models">Models and test split</a></li><li><a href="#gradcam">Grad-CAM output</a></li><li><a href="#lessons">What the results show</a></li><li><a href="#limits">Limitation</a></li><li><a href="#next">What we would improve next</a></li></ul></nav>
+ <div class="secs"><section id="requirements"><h2>Requirements</h2><div class="dc"><ul class="pl"><li>Sort each image into normal, overheating, short-circuit or dead component.</li><li>Show where the network looked.</li><li>Work on board designs it has not seen.</li></ul><ol class="flow pics" aria-label="From generated image to explanation"><li><div class="fi"><img src="../assets/images/ir-frame.webp" width="190" height="190" alt="" loading="lazy" decoding="async"></div><b>Generate image</b><span>Heat conduction plus camera noise</span></li><li><div class="fi"><img src="../assets/images/ir-model-comparison.webp" srcset="../assets/images/ir-model-comparison-320.webp 320w, ../assets/images/ir-model-comparison-640.webp 640w, ../assets/images/ir-model-comparison-960.webp 960w, ../assets/images/ir-model-comparison.webp 1237w" sizes="(max-width:900px) 120px, 230px" width="1237" height="770" alt="" loading="lazy" decoding="async"></div><b>Train model</b><span>ThermalNet, 0.29&nbsp;M parameters</span></li><li><div class="fi"><img src="../assets/images/ir-cam.webp" width="190" height="190" alt="" loading="lazy" decoding="async"></div><b>Explain output</b><span>Grad-CAM shows where it looked</span></li></ol></div></section><section id="data"><h2>Generating the data</h2><div class="dc"><p>We found no labelled public dataset, so we built one. Each image is solved from steady heat conduction with convective loss over a board layout, then given realistic camera noise. There are 4,400 frames over ten board designs.</p></div></section><section id="models"><h2>Models and test split</h2><div class="dc"><p>Seen accuracy uses board designs that also appear in training. Unseen accuracy uses two designs kept out of training entirely.</p><div class="tw" tabindex="0" role="region" aria-label="Model"><table class="dt"><thead><tr><th scope="col">Model</th><th scope="col">Seen designs</th><th scope="col">Unseen designs</th></tr></thead><tbody><tr><th scope="row">ThermalNet</th><td>92.6%</td><td>77.2%</td></tr><tr><th scope="row">ThermalNet, no augmentation</th><td>93.3%</td><td>72.4%</td></tr><tr><th scope="row">ResNet-18</th><td>92.6%</td><td>53.8%</td></tr><tr><th scope="row">Random Forest</th><td>73.3%</td><td>54.8%</td></tr></tbody></table></div><figure><button type="button" class="zoom" data-full="../assets/images/ir-model-comparison.webp"><img src="../assets/images/ir-model-comparison.webp" srcset="../assets/images/ir-model-comparison-320.webp 320w, ../assets/images/ir-model-comparison-640.webp 640w, ../assets/images/ir-model-comparison-960.webp 960w, ../assets/images/ir-model-comparison.webp 1237w" sizes="(max-width:760px) 84vw, 560px" width="1237" height="770" alt="Bar chart comparing accuracy of four models on seen and unseen board designs" loading="lazy" decoding="async"><span class="sr">Enlarge figure</span></button><figcaption><b>Simulated data.</b> Accuracy on seen and unseen board designs</figcaption></figure></div></section><section id="gradcam"><h2>Grad-CAM output</h2><div class="dc"><figure><button type="button" class="zoom" data-full="../assets/images/ir-grad-cam.webp"><img src="../assets/images/ir-grad-cam.webp" srcset="../assets/images/ir-grad-cam-320.webp 320w, ../assets/images/ir-grad-cam-640.webp 640w, ../assets/images/ir-grad-cam-960.webp 960w, ../assets/images/ir-grad-cam.webp 1400w" sizes="(max-width:1300px) 88vw, 1140px" width="1400" height="969" alt="Grid of simulated thermal images with Grad-CAM heatmaps for each fault class" loading="lazy" decoding="async"><span class="sr">Enlarge figure</span></button><figcaption><b>Simulated data.</b> Grad-CAM heatmaps, with dashed outlines on the true fault. A visual check, not a localisation score.</figcaption></figure></div></section><section id="lessons"><h2>What the results show</h2><div class="dc"><p>Accuracy on familiar boards hides the real difference: ThermalNet and ResNet-18 tie there. On unseen boards the 0.29&nbsp;M-parameter network leads by 23 points. It takes 3.9 ms per image on a CPU.</p></div></section><section id="limits"><h2>Limitation</h2><div class="dc"><p>Every image and score here is simulated. The model needs validation on real infrared-camera data before anyone relies on it.</p></div></section><section id="next"><h2>What we would improve next</h2><div class="dc"><p>Test the model on real infrared images, starting with a cheap thermal camera and a deliberately hot component.</p></div></section>
+ <section id="files"><h2>Files</h2><div class="dc"><div class="links-row"><a class="lnk" data-link="ir.code" hidden>View code</a><a class="lnk" data-link="ir.report" hidden>View report</a><a class="lnk" href="mailto:ssharma19_be24@thapar.edu?subject=Portfolio%3A%20IR%20fault%20detection">Ask about this project</a></div></div></section></div>
+</div></main>
+<div class="band pn"><div class="wrap"><a href="windscreen.html"><span>Previous project</span><b>Windscreen</b></a><a href="saturn-v.html"><span>Next project</span><b>Saturn V</b></a></div></div>
+<footer class="band foot" id="contact">
+ <svg class="close-arc" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="dl" pathLength="1" d="M-60 640C340 250 1060 120 1500 210"/><path class="o2" d="M-60 760C380 420 1040 300 1500 380"/><circle class="sat" r="4"/></svg>
+ <div class="wrap">
+  <div><h2>Looking for an internship in aerospace, UAVs, mechanical design or simulation</h2>
+  <p class="avail" data-avail hidden></p>
+  <p class="req">CAD, reports, and code available on request.</p>
+  <div class="cta"><a class="btn pri" href="mailto:ssharma19_be24@thapar.edu">Email me</a><a class="btn" data-resume href="../assets/docs/Shashwat_Sharma_Resume.pdf" download>Download résumé</a></div></div>
+  <dl class="ct">
+   <div><dt>Email</dt><dd><a href="mailto:ssharma19_be24@thapar.edu">ssharma19_be24@thapar.edu</a><button type="button" id="copy">Copy</button></dd></div>
+   <div data-row="linkedin" hidden><dt>LinkedIn</dt><dd><a data-link="linkedin" data-show>View profile</a></dd></div>
+   <div data-row="github" hidden><dt>GitHub</dt><dd><a data-link="github" data-show>View repositories</a></dd></div>
+   <div><dt>CAD, reports and code</dt><dd><a href="mailto:ssharma19_be24@thapar.edu?subject=Portfolio%3A%20files%20request">Request files by email</a></dd></div>
+   <div><dt>Based in</dt><dd>Patiala, Punjab, India</dd></div>
+  </dl>
+ </div>
+ <p class="wrap fine">© 2026 Shashwat Sharma. Team projects are credited to their teams, with my role listed on each.</p>
+</footer>
+<dialog id="lb" aria-label="Figure viewer"><img id="lbi" alt=""><div class="bar"><p id="lbc" aria-live="polite"></p><button type="button" id="lbp">← Previous</button><button type="button" id="lbn">Next →</button><button type="button" id="lbx">Close</button></div></dialog>
+<script src="../js/config.js"></script>
+<script src="../js/portfolio.js"></script>
+</body>
+</html>

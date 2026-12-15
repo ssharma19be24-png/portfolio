@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjustable motorcycle windscreen · Shashwat Sharma</title>
+<meta name="description" content="A two-stage mechanism with 148 mm of travel that still adjusts by hand when the battery is flat. It is at the design stage.">
+<meta name="theme-color" content="#060a13">
+<meta name="darkreader-lock">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adjustable motorcycle windscreen · Shashwat Sharma">
+<meta property="og:description" content="A two-stage mechanism with 148 mm of travel that still adjusts by hand when the battery is flat. It is at the design stage.">
+<!-- WHEN HOSTED: put your full address in front of the image path below, e.g. https://yourname.github.io/assets/images/og-image.jpg -->
+<meta property="og:image" content="../assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap"><a class="name" href="../index.html">Shashwat Sharma</a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links"><a href="../index.html#work">Selected Work</a><a href="../index.html#projects">Project Index</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a class="btn sm" data-resume href="../assets/docs/Shashwat_Sharma_Resume.pdf" download>Download résumé</a><i class="ind" aria-hidden="true"></i></div></div><div id="prog"></div></nav>
+<header class="hero dh" id="top"><div class="dh-art a-windscreen" aria-hidden="true"><svg class="gauge" viewBox="0 0 170 340" aria-hidden="true"><g class="tk"><path d="M60 310.0h14"/><path d="M60 292.0h8"/><path d="M60 274.0h8"/><path d="M60 256.0h8"/><path d="M60 238.0h8"/><path d="M60 220.0h14"/><path d="M60 202.0h8"/><path d="M60 184.0h8"/><path d="M60 166.0h8"/><path d="M60 148.0h8"/><path d="M60 130.0h14"/><path d="M60 130.0h10"/><path d="M60 119.2h10"/><path d="M60 108.4h10"/><path d="M60 97.6h10"/><path d="M60 86.8h10"/><path d="M60 76.0h10"/><path d="M60 65.2h10"/><path d="M60 54.4h10"/><path d="M60 43.6h10"/></g><path class="el dl" pathLength="1" d="M52 310.0V130.0"/><path class="ma dl" pathLength="1" d="M52 130.0V43.599999999999966"/><text x="84" y="315.0">0</text><text x="84" y="225.0">Electric</text><text x="84" y="135.0">100 mm</text><text x="84" y="91.79999999999998">Manual</text><text x="84" y="48.599999999999966">148 mm</text></svg></div><div class="wrap">
+ <p class="crumb"><a href="../index.html#work">Selected work</a></p>
+ <h1>Adjustable motorcycle windscreen</h1>
+ <div class="dm"><div><p class="sum">A two-stage mechanism with 148 mm of travel that still adjusts by hand when the battery is flat. It is at the design stage.</p></div>
+ <dl class="rows"><div><dt>Project</dt><dd>Team Mech Boys, TVS hackathon, 2026</dd></div><div><dt>Role</dt><dd><b>Team member</b></dd></div><div><dt>Contribution</dt><dd>SolidWorks model of the module</dd></div><div><dt>Tools</dt><dd>SolidWorks, ESP32, BTS7960 driver, AS5600 encoder</dd></div></dl></div>
+</div></header>
+<main class="detail case" id="main"><div class="wrap">
+ <nav class="toc2" aria-label="On this page"><ul class="on"><li><a href="#requirements">Requirements</a></li><li><a href="#choices">Why two stages</a></li><li><a href="#calculations">Calculations</a></li><li><a href="#cad">CAD</a></li><li><a href="#control">Control layout</a></li><li><a href="#status">Status and cost</a></li><li><a href="#next">What I would improve next</a></li></ul></nav>
+ <div class="secs"><section id="requirements"><h2>Requirements</h2><div class="dc"><ul class="pl"><li>Sit low in traffic and high above 80 km/h.</li><li>Keep working by hand if the battery or motor fails.</li><li>Hold position against wind and vibration.</li></ul><ol class="flow" aria-label="From switch to windscreen"><li><b>Switch</b><span>Rider command from the handlebar</span></li><li><b>Worm-gear motor</b><span>Holds position with the power off</span></li><li><b>Lead screw</b><span>8 mm per turn, 100 mm of travel</span></li><li><b>Toothed holder</b><span>Nine manual positions, 48 mm</span></li><li><b>Windscreen</b><span>148 mm of total travel</span></li></ol></div></section><section id="choices"><h2>Why two stages</h2><div class="dc"><div class="tw" tabindex="0" role="region" aria-label="Stage"><table class="dt"><thead><tr><th scope="col">Stage</th><th scope="col">Travel</th><th scope="col">How it holds</th></tr></thead><tbody><tr><th scope="row">Electric</th><td>100 mm, continuous</td><td>Self-locking worm gear</td></tr><tr><th scope="row">Manual</th><td>48 mm, nine positions 6 mm apart</td><td>Interlocking V-teeth and a star knob</td></tr></tbody></table></div><figure><button type="button" class="zoom" data-full="../assets/images/windscreen-stages.webp"><img src="../assets/images/windscreen-stages.webp" srcset="../assets/images/windscreen-stages-320.webp 320w, ../assets/images/windscreen-stages-640.webp 640w, ../assets/images/windscreen-stages-960.webp 960w, ../assets/images/windscreen-stages.webp 1344w" sizes="(max-width:760px) 84vw, 560px" width="1344" height="1046" alt="Block diagram of the electric and manual stages" loading="lazy" decoding="async"><span class="sr">Enlarge figure</span></button><figcaption>How the electric and manual stages stack</figcaption></figure></div></section><section id="calculations"><h2>Calculations</h2><div class="dc"><p>Hand checks from the nominal part sizes. The friction value is an assumption, not a measurement.</p><div class="tw" tabindex="0" role="region" aria-label="Check"><table class="dt"><thead><tr><th scope="col">Check</th><th scope="col">Working</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Electric speed</th><td>60 rpm × 8 mm per turn</td><td>8 mm/s</td></tr><tr><th scope="row">Full electric travel</th><td>100 mm ÷ 8 mm/s</td><td>12.5 s</td></tr><tr><th scope="row">Manual travel</th><td>8 steps × 6 mm</td><td>48 mm</td></tr><tr><th scope="row">Lead angle</th><td>atan(8 ÷ (π × 7 mm))</td><td>20°</td></tr><tr><th scope="row">Can load push the screw back?</th><td>tan 20° = 0.36, above an assumed friction of 0.2</td><td>Yes</td></tr></tbody></table></div><p>Because load can push the lead screw back, the worm gear has to do the holding. That is why the motor is a worm-gear type.</p></div></section><section id="cad"><h2>CAD</h2><div class="dc"><figure><button type="button" class="zoom" data-full="../assets/images/windscreen-positions.webp"><img src="../assets/images/windscreen-positions.webp" srcset="../assets/images/windscreen-positions-320.webp 320w, ../assets/images/windscreen-positions-640.webp 640w, ../assets/images/windscreen-positions-960.webp 960w, ../assets/images/windscreen-positions.webp 1400w" sizes="(max-width:1300px) 88vw, 1140px" width="1400" height="764" alt="Three renders of the windscreen module at low, electric high and fully raised positions" loading="lazy" decoding="async"><span class="sr">Enlarge figure</span></button><figcaption><b>CAD.</b> City, highway and tall-rider positions</figcaption></figure><p>The carriage slides on two 10 mm rails with LM10 bushings. The screen is 4 mm polycarbonate at a 22° rake.</p></div></section><section id="control"><h2>Control layout</h2><div class="dc"><p>An ESP32 drives the motor through a BTS7960 and takes position from an AS5600 encoder. Two limit switches mark the end stops.</p></div></section><section id="status"><h2>Status and cost</h2><div class="dc"><p>The module is at the design stage, with no physical prototype or load test yet. The estimated cost of one prototype is about ₹4,900.</p></div></section><section id="next"><h2>What I would improve next</h2><div class="dc"><p>Calculate wind load at speed and the motor torque margin, then print the manual stage and test that it locks.</p></div></section>
+ <section id="files"><h2>Files</h2><div class="dc"><div class="links-row"><a class="lnk" data-link="windscreen.code" hidden>View code</a><a class="lnk" data-link="windscreen.report" hidden>View report</a><a class="lnk" href="mailto:ssharma19_be24@thapar.edu?subject=Portfolio%3A%20windscreen%20CAD">CAD sample available on request</a></div></div></section></div>
+</div></main>
+<div class="band pn"><div class="wrap"><a href="airfoil-toolkit.html"><span>Previous project</span><b>Airfoil Toolkit</b></a><a href="ir-fault-detection.html"><span>Next project</span><b>Infrared fault detection</b></a></div></div>
+<footer class="band foot" id="contact">
+ <svg class="close-arc" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="dl" pathLength="1" d="M-60 640C340 250 1060 120 1500 210"/><path class="o2" d="M-60 760C380 420 1040 300 1500 380"/><circle class="sat" r="4"/></svg>
+ <div class="wrap">
+  <div><h2>Looking for an internship in aerospace, UAVs, mechanical design or simulation</h2>
+  <p class="avail" data-avail hidden></p>
+  <p class="req">CAD, reports, and code available on request.</p>
+  <div class="cta"><a class="btn pri" href="mailto:ssharma19_be24@thapar.edu">Email me</a><a class="btn" data-resume href="../assets/docs/Shashwat_Sharma_Resume.pdf" download>Download résumé</a></div></div>
+  <dl class="ct">
+   <div><dt>Email</dt><dd><a href="mailto:ssharma19_be24@thapar.edu">ssharma19_be24@thapar.edu</a><button type="button" id="copy">Copy</button></dd></div>
+   <div data-row="linkedin" hidden><dt>LinkedIn</dt><dd><a data-link="linkedin" data-show>View profile</a></dd></div>
+   <div data-row="github" hidden><dt>GitHub</dt><dd><a data-link="github" data-show>View repositories</a></dd></div>
+   <div><dt>CAD, reports and code</dt><dd><a href="mailto:ssharma19_be24@thapar.edu?subject=Portfolio%3A%20files%20request">Request files by email</a></dd></div>
+   <div><dt>Based in</dt><dd>Patiala, Punjab, India</dd></div>
+  </dl>
+ </div>
+ <p class="wrap fine">© 2026 Shashwat Sharma. Team projects are credited to their teams, with my role listed on each.</p>
+</footer>
+<dialog id="lb" aria-label="Figure viewer"><img id="lbi" alt=""><div class="bar"><p id="lbc" aria-live="polite"></p><button type="button" id="lbp">← Previous</button><button type="button" id="lbn">Next →</button><button type="button" id="lbx">Close</button></div></dialog>
+<script src="../js/config.js"></script>
+<script src="../js/portfolio.js"></script>
+</body>
+</html>
