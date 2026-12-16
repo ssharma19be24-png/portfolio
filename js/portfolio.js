@@ -151,27 +151,35 @@ function frame() {
 const ask = () => { if (!tick) { tick = true; requestAnimationFrame(frame); } };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); calm.addEventListener('change', ask); frame();
 
-/* ---- launch film: chosen by screen shape, loaded after the page, paused when out of sight ---- */
+/* ---- launch film: chosen by screen shape, started straight away, paused when out of sight ---- */
 const film = $('#film'), filmB = $('#filmb');
 if (film) {
   let held = false, seen = true;
-  const sync = () => { held || !seen || calm.matches || document.hidden ? film.pause() : film.play().catch(() => {}); };
+  const label = () => { // the button always shows what a click will do
+    filmB.classList.toggle('off', film.paused);
+    filmB.setAttribute('aria-label', film.paused ? 'Play background animation' : 'Pause background animation');
+  };
+  const sync = () => {
+    if (held || !seen || calm.matches || document.hidden) return film.pause();
+    film.play().catch(e => { if (e.name === 'NotAllowedError') { label(); filmB.hidden = false; } }); // autoplay blocked: offer the button
+  };
   const load = () => {
     if (film.src || calm.matches || navigator.connection?.saveData) return;
-    film.muted = true;
+    film.muted = true; film.preload = 'auto';
     film.src = film.dataset[matchMedia('(max-aspect-ratio: 4/5)').matches ? 'tall' : 'wide'];
     film.addEventListener('playing', () => { film.classList.add('on'); filmB.hidden = false; }, { once: true });
+    film.addEventListener('play', label);
+    film.addEventListener('pause', () => { label(); setTimeout(sync, 400); }); // browsers sometimes pause background video themselves: pick it up again
     new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }).observe(film);
     document.addEventListener('visibilitychange', sync);
-    film.addEventListener('pause', () => setTimeout(sync, 400)); // browsers sometimes pause background video themselves: pick it up again
+    // where autoplay is blocked, the first tap, click or key press is enough to start it
+    const wake = e => { if (!filmB.contains(e.target) && film.paused) sync(); };
+    ['pointerup', 'keydown'].forEach(t => addEventListener(t, wake, { once: true }));
     sync();
   };
-  document.readyState === 'complete' ? load() : addEventListener('load', load);
+  load();
   calm.addEventListener('change', () => { load(); sync(); });
-  filmB.addEventListener('click', () => {
-    held = !held; sync();
-    filmB.classList.toggle('off', held); filmB.setAttribute('aria-label', held ? 'Play background animation' : 'Pause background animation');
-  });
+  filmB.addEventListener('click', () => { held = !film.paused; sync(); });
 }
 
 /* ---- everything below is decoration: skipped for reduced motion ---- */
