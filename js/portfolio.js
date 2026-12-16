@@ -128,16 +128,15 @@ const spy2 = new IntersectionObserver(es => es.forEach(e => {
 if (toc.length) $$('.secs > section').forEach(s => spy2.observe(s));
 
 /* ---- scroll-linked motion: one rAF, reads first, then writes ---- */
-const prog = $('#prog'), hero = $('header.hero'), ship = $('#ship'), stage = $('[data-explode]'), climb = $('.climb'), line = $('.tl ol');
+const prog = $('#prog'), stage = $('[data-explode]'), climb = $('.climb'), line = $('.tl ol');
 const stops = line ? $$('li', line) : [];
-let mx = 0, my = 0, tick = false;
+let tick = false;
 function frame() {
   tick = false;
   const vh = innerHeight, y = scrollY, max = html.scrollHeight - vh || 1, still = calm.matches;
-  const rs = stage?.getBoundingClientRect(), rc = climb?.getBoundingClientRect(), rl = line?.getBoundingClientRect(), hh = hero.offsetHeight;
+  const rs = stage?.getBoundingClientRect(), rc = climb?.getBoundingClientRect(), rl = line?.getBoundingClientRect();
   prog.style.transform = `scaleX(${clamp(y / max)})`;
   nav.classList.toggle('solid', y > 24);
-  if (ship && y < hh) { ship.style.setProperty('--px', still ? 0 : mx * -10 + y * .05); ship.style.setProperty('--py', still ? 0 : my * -7 - y * .13); }
   if (rs) { // assembled as it enters, fully staged once it reaches the middle of the screen
     const t = still ? 1 : clamp((vh * .82 - rs.top - rs.height * .3) / (vh * .5)), k = 1 - t * t * (3 - 2 * t);
     stage.style.setProperty('--k', k.toFixed(4));
@@ -152,22 +151,34 @@ function frame() {
 const ask = () => { if (!tick) { tick = true; requestAnimationFrame(frame); } };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); calm.addEventListener('change', ask); frame();
 
-/* ---- everything below is decoration: skipped for reduced motion ---- */
-const stars = $('#stars');
-if (stars) { // drawn once per size, from a fixed seed, so it costs nothing while scrolling
-  const paint = () => {
-    const w = stars.clientWidth, h = stars.clientHeight, r = Math.min(devicePixelRatio || 1, 2), c = stars.getContext('2d');
-    stars.width = w * r; stars.height = h * r; c.scale(r, r);
-    let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-    for (let i = 0, n = w * h / 7500; i < n; i++) { const a = rnd(); c.globalAlpha = .12 + a * a * .6; c.fillStyle = '#dfe9f7'; c.fillRect(rnd() * w, rnd() * h * .9, a > .93 ? 1.6 : 1, a > .93 ? 1.6 : 1); }
+/* ---- launch film: chosen by screen shape, loaded after the page, paused when out of sight ---- */
+const film = $('#film'), filmB = $('#filmb');
+if (film) {
+  let held = false, seen = true;
+  const sync = () => { held || !seen || calm.matches || document.hidden ? film.pause() : film.play().catch(() => {}); };
+  const load = () => {
+    if (film.src || calm.matches || navigator.connection?.saveData) return;
+    film.muted = true;
+    film.src = film.dataset[matchMedia('(max-aspect-ratio: 4/5)').matches ? 'tall' : 'wide'];
+    film.addEventListener('playing', () => { film.classList.add('on'); filmB.hidden = false; }, { once: true });
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }).observe(film);
+    document.addEventListener('visibilitychange', sync);
+    film.addEventListener('pause', () => setTimeout(sync, 400)); // browsers sometimes pause background video themselves: pick it up again
+    sync();
   };
-  paint(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(paint, 200); });
+  document.readyState === 'complete' ? load() : addEventListener('load', load);
+  calm.addEventListener('change', () => { load(); sync(); });
+  filmB.addEventListener('click', () => {
+    held = !held; sync();
+    filmB.classList.toggle('off', held); filmB.setAttribute('aria-label', held ? 'Play background animation' : 'Pause background animation');
+  });
 }
+
+/* ---- everything below is decoration: skipped for reduced motion ---- */
 if (calm.matches) return;
 
 /* pointer depth, mouse only */
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  hero.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; ask(); });
   $$('.screens figure').forEach(f => {
     f.classList.add('tilt');
     f.addEventListener('pointermove', e => { const r = f.getBoundingClientRect(); f.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 3.5 + 'deg'); f.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * -3.5 + 'deg'); });

@@ -19,7 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shashwat Sharma", "email": "mailto:ssharma19_be24@thapar.edu", "jobTitle": "Mechanical engineering student", "affiliation": {"@type": "CollegeOrUniversity", "name": "Thapar Institute of Engineering and Technology"}, "address": {"@type": "PostalAddress", "addressLocality": "Patiala", "addressRegion": "Punjab", "addressCountry": "IN"}, "knowsAbout": ["Aircraft design", "Launch vehicle simulation", "SolidWorks", "Aerodynamics", "Mechanism design"]}</script>
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/images/saturn-v-cutout-1120.webp" as="image" type="image/webp" imagesrcset="assets/images/saturn-v-cutout-640.webp 640w, assets/images/saturn-v-cutout-1120.webp 1120w, assets/images/saturn-v-cutout.webp 1792w" imagesizes="(max-width:820px) 150vw, 92vw">
+<link rel="preload" href="assets/images/launch-start-wide.webp" as="image" media="(prefers-reduced-motion:no-preference) and (min-aspect-ratio:4/5)">
 <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
@@ -27,23 +27,20 @@
 <nav aria-label="Main"><div class="wrap"><a class="name" href="#top">Shashwat Sharma</a>
 <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 <div class="links" id="links"><a href="#work">Selected Work</a><a href="#projects">Project Index</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="btn sm" data-resume href="assets/docs/Shashwat_Sharma_Resume.pdf" download>Download résumé</a><i class="ind" aria-hidden="true"></i></div></div><div id="prog"></div></nav>
-<header class="hero" id="top">
- <div class="sky" aria-hidden="true"><canvas id="stars"></canvas><div class="limb"></div>
-  <svg class="orbit" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="o1" pathLength="1" d="M-80 800C300 560 1010 420 1520 520"/><path class="o2" d="M-80 640C380 330 1060 200 1520 300"/><path class="o3" d="M1168 96v34M1151 113h34"/><circle class="sat" r="3.5"/></svg></div>
- <div class="ship" id="ship"><div class="ship-in"><img src="assets/images/saturn-v-cutout.webp" srcset="assets/images/saturn-v-cutout-640.webp 640w, assets/images/saturn-v-cutout-1120.webp 1120w, assets/images/saturn-v-cutout.webp 1792w" sizes="(max-width:820px) 150vw, 92vw" width="1792" height="461" alt="SolidWorks render of the full Saturn V stack, lying horizontally, with the five F-1 engines at left and the launch escape tower at right" decoding="async" fetchpriority="high"><svg class="ann" viewBox="56 276 1120 288" aria-hidden="true">
-<g class="ax"><path d="M20 494.8L1240 310.6"/></g>
-<g class="seg"><path d="M166 376.1V367.1L512 314.8v9"/><text x="339.0" y="330.0" text-anchor="middle" transform="rotate(-8.59 339.0 330.0)">S-IC</text><path d="M520 322.6V313.6L766 276.5v9"/><text x="715" y="273.2" text-anchor="middle" transform="rotate(-8.59 715 273.2)">S-II</text><path d="M818 277.6V268.6L930 251.7v9"/><text x="874.0" y="249.2" text-anchor="middle" transform="rotate(-8.59 874.0 249.2)">S-IVB</text><path d="M1080 238.1V229.1L1164 216.4v9"/><text x="1122.0" y="211.7" text-anchor="middle" transform="rotate(-8.59 1122.0 211.7)">Escape tower</text></g>
-<g class="dimn"><path class="ext" d="M62 480V587.0M1168 302V420.0"/><path class="draw" pathLength="1" d="M62 577.0L1168 410.0"/><path class="tip" d="M62 577.0l17-6.5 1.2 8zM1168 410.0l-17 6.5-1.2-8z"/><text x="640" y="514.7" text-anchor="middle" transform="rotate(-8.59 640 514.7)">110.6 m</text></g></svg></div></div>
+<header class="hero film" id="top">
+ <!-- Launch film. Rendered for this site: the climb is a Saturn V first-stage ascent model (thrust, mass, drag, pitch), played back as a time-lapse. -->
+ <div class="sky" aria-hidden="true">
+  <picture><source media="(prefers-reduced-motion:reduce) and (max-aspect-ratio:4/5)" srcset="assets/images/launch-orbit-tall.webp"><source media="(prefers-reduced-motion:reduce)" srcset="assets/images/launch-orbit-wide.webp"><source media="(max-aspect-ratio:4/5)" srcset="assets/images/launch-start-tall.webp"><img src="assets/images/launch-start-wide.webp" width="1920" height="1080" alt="" fetchpriority="high"></picture>
+  <video id="film" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-wide="assets/video/launch-wide.mp4" data-tall="assets/video/launch-tall.mp4"></video>
+ </div>
  <div class="hero-c">
   <h1><span class="ln"><span>Engineering</span></span> <span class="ln"><span>beyond the</span></span> <span class="ln"><span>drawing board.</span></span></h1>
   <div class="intro">
-   <p class="role">Mechanical engineering student designing aircraft, launch vehicles, and mechanisms from CAD to test.</p>
-   <p class="lede">I work across CAD, structural and aerodynamic analysis, flight simulation and physical prototyping, with a focus on UAVs and aerospace. I am Mechanical Head of the Society of Intelligent Systems at Thapar Institute.</p>
-   <div class="cta"><a class="btn pri" href="#work">View selected work</a><a class="btn" data-resume href="assets/docs/Shashwat_Sharma_Resume.pdf" download>Download résumé</a></div>
+   <p class="role">Mechanical engineering student designing aircraft, launch vehicles and mechanisms, from CAD to test.</p>
+   <div class="cta"><a class="btn pri" href="#work">View selected work</a></div>
   </div>
  </div>
- <p class="ship-cap"><b>Saturn V, full assembly.</b> Modelled in SolidWorks. Overall length 110.6 m.</p>
- <a class="cue" href="#results"><span>Scroll</span><i></i></a>
+ <button type="button" class="film-b" id="filmb" aria-label="Pause background animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/><path class="pl" d="M4.5 2.2 13 8l-8.5 5.8z"/></svg></button>
 </header>
 
 <main id="main">
@@ -59,7 +56,8 @@
 
 <section class="band" id="about"><div class="wrap about">
  <div><h2 class="h2s">How I work</h2>
- <p class="big">I enjoy working on problems where geometry, physics, code, and physical testing meet. My strongest work comes from building a model, checking its assumptions, and then improving the design through evidence.</p></div>
+ <p class="big">I enjoy working on problems where geometry, physics, code, and physical testing meet. My strongest work comes from building a model, checking its assumptions, and then improving the design through evidence.</p>
+ <p class="now">My focus is UAVs and aerospace, and I am Mechanical Head of the Society of Intelligent Systems at Thapar Institute.</p></div>
  <ol class="loop" aria-label="CAD, simulation and test, repeated">
   <li><b>CAD</b><span>Build the geometry and take mass and dimensions from it</span></li>
   <li><b>Simulation</b><span>Predict loads, lift or trajectory, and state the assumptions</span></li>
