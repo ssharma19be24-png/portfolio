@@ -252,6 +252,22 @@
  <p class="wrap fine">© 2026 Shashwat Sharma. Team projects are credited to their teams, with my role listed on each.</p>
 </footer>
 <dialog id="lb" aria-label="Figure viewer"><img id="lbi" alt=""><div class="bar"><p id="lbc" aria-live="polite"></p><button type="button" id="lbp">← Previous</button><button type="button" id="lbn">Next →</button><button type="button" id="lbx">Close</button></div></dialog>
+<!-- A refresh always opens at the top. Links to a section and the Back button still go where they should. -->
+<script>
+(() => {
+  const dropHash = () => { if (location.hash) try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} };
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'reload') {
+    history.scrollRestoration = 'manual';
+    dropHash();
+    scrollTo({ top: 0, behavior: 'instant' }); // the browser may already have put the old position back
+    addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; });
+  }
+  // once a section link has done its job, take "#work" etc. out of the address so a refresh doesn't reopen it
+  addEventListener('load', () => setTimeout(dropHash, 300));
+  addEventListener('hashchange', () => setTimeout(dropHash, 0));
+})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/portfolio.js"></script>
 </body>
