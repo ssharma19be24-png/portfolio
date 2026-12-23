@@ -12,5 +12,9 @@ window.PORTFOLIO = {
   cargo:      { code: "", report: "" },
   airfoil:    { code: "", report: "" },
   ir:         { code: "", report: "" },
-  windscreen: { code: "", report: "" }
+  windscreen: { code: "", report: "" },
+  vtol:       { code: "", report: "" },
+  engine:     { code: "", report: "" },
+  shaft:      { code: "", report: "" },
+  stock:      { code: "", report: "" }
 };

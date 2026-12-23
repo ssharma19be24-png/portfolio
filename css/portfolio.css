@@ -1,7 +1,7 @@
 /* v8 · cinematic: midnight ground, warm-white type, one blue for data and interaction,
    amber only for dimensions and limitations. Contents:
    1 tokens · 2 base · 3 nav · 4 hero · 5 results and method · 6 shared case-study parts · 7 Saturn V · 8 cargo aircraft
-   9 Airfoil Toolkit · 10 windscreen · 11 infrared · 12 project index and CAD · 13 capabilities, timeline, exploring
+   9 Airfoil Toolkit · 10 windscreen · 11 infrared · 11b VTOL, compact studies and diagrams · 12 project index and CAD · 13 capabilities, timeline, exploring
    14 contact · 15 dialogs · 16 detail pages · 17 motion · 18 reduced motion and print */
 
 /* ---------- 1 tokens ---------- */
@@ -112,7 +112,7 @@ h1{font-size:clamp(46px,min(6.9vw,11.6vh),136px);line-height:.88;letter-spacing:
 
 /* ---------- 6 shared case-study parts ---------- */
 #work{padding-bottom:calc(var(--gap)*.5)}
-.toc{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:8px 28px;margin:40px 0 0}
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px;margin:40px 0 0}
 .toc a{display:block;padding:10px 0;text-decoration:none;color:var(--mute)}.toc span{font-size:14.5px;line-height:1.4}
 .toc b{display:block;font:600 21px/1.3 var(--disp);background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease);width:fit-content}.toc a:hover b{background-size:100% 1px}
 @media(max-width:900px){.toc{grid-template-columns:1fr 1fr;justify-content:stretch}}
@@ -139,10 +139,10 @@ figcaption{font-size:14.5px;line-height:1.45;color:var(--mute);padding-top:12px}
 .zoom::after{content:"";position:absolute;inset:12px;pointer-events:none;opacity:0;transform:scale(1.03);transition:opacity .3s,transform .5s var(--ease);--c:#fff;background:linear-gradient(var(--c),var(--c)) 0 0/18px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 18px,linear-gradient(var(--c),var(--c)) 100% 0/18px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 18px,linear-gradient(var(--c),var(--c)) 0 100%/18px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px;background-repeat:no-repeat;mix-blend-mode:difference}
 .zoom:is(:hover,:focus-visible)::after{opacity:1;transform:none}
 /* white-ground charts are shown in negative on the page; hues are kept, and the viewer opens the original file */
-:is(.zoom,.fi,.th) img:is([src*="simulator"],[src*="pogo"],[src*="ir-model"],[src*="rl-drone"],[src*="stock-"],[src*="windscreen-stages"],[src*="quadcopter"]){filter:invert(.925) hue-rotate(180deg)}
-.zoom:has(img:is([src*="simulator"],[src*="pogo"],[src*="ir-model"],[src*="rl-drone"],[src*="stock-"],[src*="windscreen-stages"],[src*="quadcopter"])){background:#131313;border:1px solid var(--line)}
+:is(.zoom,.fi,.th) img:is([src*="simulator"],[src*="pogo"],[src*="ir-model"],[src*="rl-drone"],[src*="stock-"],[src*="windscreen-stages"],[src*="quadcopter"],[src*="chart"]){filter:invert(.925) hue-rotate(180deg)}
+.zoom:has(img:is([src*="simulator"],[src*="pogo"],[src*="ir-model"],[src*="rl-drone"],[src*="stock-"],[src*="windscreen-stages"],[src*="quadcopter"],[src*="chart"])){background:#131313;border:1px solid var(--line)}
 /* CAD renders on white sit on a cool studio grey */
-:is(.zoom,.fi,.th) img:is([src*="vtol"],[src*="ev-zone"],[src*="exploded"],[src*="tanks"],[src*="stack"],[src*="positions"],[src*="cargo-plane-render"],[src*="cargo-plane-plan"],[src*="cargo-plane-nose"]){mix-blend-mode:multiply}
+:is(.zoom,.fi,.th) img:is([src*="vtol"],[src*="ev-zone"],[src*="shaft-cad"],[src*="shaft-mesh"],[src*="shaft-setup"],[src*="windscreen-mech"],[src*="windscreen-lock"],[src*="exploded"],[src*="tanks"],[src*="stack"],[src*="positions"],[src*="cargo-plane-render"],[src*="cargo-plane-plan"],[src*="cargo-plane-nose"]){mix-blend-mode:multiply}
 .zoom:has([src*="airfoil"]),.zoom:has([src*="grad-cam"]),.zoom:has([src*="-build"]){background:var(--panel)}
 
 /* process strips */
@@ -150,7 +150,7 @@ figcaption{font-size:14.5px;line-height:1.45;color:var(--mute);padding-top:12px}
 .flow li{position:relative;padding:20px 0 0;border-top:1px solid var(--line2)}.flow li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;background:var(--blue)}
 .flow b{display:block;font:600 21px/1.2 var(--disp)}.flow span{font-size:15px;line-height:1.45;display:block;color:var(--mute);margin-top:5px}
 .fi{overflow:hidden;isolation:isolate;background:var(--studio)}.fi img{width:100%;height:100%;object-fit:cover}
-.fi:has([src*="simulator"],[src*="ir-model"]),.th:has([src*="airfoil"],[src*="ir-model"],[src*="rl-drone"],[src*="stock"]){background:#131313}
+.fi:has([src*="simulator"],[src*="ir-model"]),.th:has([src*="airfoil"],[src*="ir-model"],[src*="rl-drone"],[src*="stock"],[src*="chart"]){background:#131313}
 .flow.pics li{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;border:0;padding:0}.flow.pics li::before{display:none}.flow.pics .fi{aspect-ratio:16/9;margin-bottom:16px}
 .flow.pics li:not(:has(.fi)){align-content:end;grid-template-rows:1fr auto;border-left:1px solid var(--amber);padding-left:18px}.flow.pics li:not(:has(.fi)) b{align-self:end}
 @media(max-width:900px){
@@ -252,6 +252,25 @@ figcaption{font-size:14.5px;line-height:1.45;color:var(--mute);padding-top:12px}
 .heat .flow.pics .fi{aspect-ratio:4/3;background:#05030c}.heat .chart .zoom{padding:clamp(10px,1.6vw,24px)}
 @media(max-width:900px){.heat{grid-template-columns:minmax(0,1fr)}.heat>*{grid-column:1!important;grid-row:auto!important}}
 
+/* ---------- 11b VTOL, compact studies and diagrams ---------- */
+.quad .ch{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px 64px;align-items:end}
+.quad .wide{margin:clamp(32px,4vw,60px) 0 clamp(48px,6vw,88px)}.quad .wide .zoom{padding:0;background:#1a1a1c}.quad .split{margin-top:clamp(48px,6vw,88px)}.quad .split .nums{grid-template-columns:1fr;gap:22px}
+.evo{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,4vw,64px);margin-top:26px}.quad .ev{gap:0}
+@media(max-width:900px){.quad .ch{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.evo{grid-template-columns:minmax(0,1fr)}}
+.brief{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:32px clamp(40px,6vw,96px);align-items:start}
+.brief .bf{grid-column:1;grid-row:1/3}.brief>:is(.ch,.rows){grid-column:2}.brief.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.brief.flip .bf{grid-column:2}.brief.flip>:is(.ch,.rows){grid-column:1}
+.brief .end{grid-column:1/-1;margin-top:0}.brief h3{font-size:clamp(32px,3.4vw,50px)}.brief :is(.sum,.warn){margin-top:20px}
+.brief .nums{grid-template-columns:1fr 1fr;margin-top:36px}.brief .nums strong{font-size:clamp(34px,3.4vw,52px)}.brief .zoom:has([src*="chart"],[src*="stock"]){padding:clamp(8px,1.2vw,18px)}
+@media(max-width:900px){.brief,.brief.flip{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.brief>*{grid-column:1!important;grid-row:auto!important}}@media(max-width:480px){.brief .nums{grid-template-columns:1fr}}
+.case .sub3{letter-spacing:-.01em;font-size:28px;margin-top:14px}
+.foil.art-l .dl{fill:none}
+/* line diagrams drawn in the page */
+.df .dw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);padding:clamp(12px,1.8vw,26px)}
+.dia{display:block;width:100%;min-width:680px;height:auto}.dia path{fill:none;stroke:var(--line2);stroke-width:1.5}.dia text{font:500 14px var(--mono);fill:var(--ink)}.dia .mu{fill:var(--mute);font-size:13px}.dia .big{font-size:17px;fill:var(--head)}.dia .hd{font-size:14px;fill:var(--blue)}
+.dia .bm{stroke:var(--head);stroke-width:5}.dia circle{fill:var(--head)}.dia .gd{stroke:var(--line);stroke-dasharray:3 6}.dia .bg{paint-order:stroke;stroke:var(--panel);stroke-width:8px}.dia .ld{stroke:var(--amber);stroke-width:2.5}
+.dia .c1{stroke:var(--blue);stroke-width:2.5}.dia .c2{stroke:var(--amber);stroke-dasharray:7 5}.dia .c3{stroke:var(--mute);stroke-dasharray:2 5;stroke-width:2.5}.dia .ar{fill:rgba(127,189,240,.09);stroke:none}.dia .pk{fill:var(--blue)}
+.dia .ok{fill:rgba(127,189,240,.3)}.dia .no{fill:rgba(224,172,105,.28)}.dia circle.g{fill:var(--blue)}.dia circle.a{fill:var(--amber)}
+
 /* ---------- 12 project index and CAD ---------- */
 .ledger{background:var(--bg2);border-block:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 0}
@@ -331,8 +350,12 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .dh-art{position:absolute;pointer-events:none}.a-saturn-v{left:54%;right:-40%;top:clamp(250px,36vh,350px);transform:rotate(-12deg);transform-origin:0 70%}.a-saturn-v+.wrap h1{max-width:8.6em}.a-saturn-v+.wrap .dm{margin-top:clamp(200px,30vh,330px)}.a-saturn-v img{width:100%}
 .a-cargo-aircraft{right:-16vw;top:0;width:82vw;height:84%;-webkit-mask:radial-gradient(60% 66% at 60% 46%,#000 35%,transparent);mask:radial-gradient(60% 66% at 60% 46%,#000 35%,transparent)}.a-cargo-aircraft img{width:100%;height:100%;object-fit:cover;filter:brightness(.6) contrast(1.2)}
 .dh-art .foil text,.dh-art .tk path[d*="222"]{display:none}.a-airfoil-toolkit{left:30%;right:-12%;top:clamp(330px,42vh,400px);transform:rotate(-4deg)}.a-airfoil-toolkit+.wrap .dm{margin-top:clamp(220px,32vh,330px)}.a-windscreen{right:9%;top:100px;height:56%;width:230px}.a-windscreen svg{height:100%}
+.a-vtol{right:-9vw;top:0;width:78vw;height:88%;-webkit-mask:radial-gradient(62% 66% at 58% 46%,#000 35%,transparent);mask:radial-gradient(62% 66% at 58% 46%,#000 35%,transparent)}.a-vtol img{width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
+.a-vtol+.wrap .dm{margin-top:clamp(300px,46vh,440px)}
+:is(.a-engine-health,.a-stock-forecasting){left:34%;right:-4%;top:clamp(230px,30vh,320px);opacity:.85}.a-countershaft{left:36%;right:-14%;top:clamp(250px,34vh,340px);transform:rotate(-6deg)}
+:is(.a-engine-health,.a-stock-forecasting,.a-countershaft)+.wrap .dm{margin-top:clamp(220px,34vh,350px)}.dh-art .fa{stroke:rgba(127,189,240,.2)}.dh-art .tk1{stroke:var(--line2)}
 .a-ir-fault-detection{right:-4vw;top:-6vw;width:54vw;opacity:.75;-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent)}.a-ir-fault-detection img{width:100%;filter:blur(6px)}
-@media(max-width:900px){.a-saturn-v{left:4%;right:-60%;top:350px}.a-saturn-v+.wrap .dm{margin-top:max(190px,42vw)}.a-cargo-aircraft{width:116vw;right:-14vw;top:270px;height:72vw;-webkit-mask:linear-gradient(transparent,#000 30%,#000 72%,transparent);mask:linear-gradient(transparent,#000 30%,#000 72%,transparent)}.a-cargo-aircraft+.wrap .dm{margin-top:64vw}.a-airfoil-toolkit{left:4%;top:350px}.a-airfoil-toolkit+.wrap .dm{margin-top:170px}.a-windscreen{width:150px;right:2%;top:270px;height:190px}.a-windscreen+.wrap .dm{margin-top:210px}.a-ir-fault-detection{width:110vw;right:-36vw}}
+@media(max-width:900px){.a-vtol{width:116vw;right:-10vw;top:230px;height:70vw;-webkit-mask:linear-gradient(transparent,#000 26%,#000 74%,transparent);mask:linear-gradient(transparent,#000 26%,#000 74%,transparent)}.a-vtol+.wrap .dm{margin-top:62vw}:is(.a-engine-health,.a-stock-forecasting,.a-countershaft){left:4%;right:-20%;top:330px}:is(.a-engine-health,.a-stock-forecasting,.a-countershaft)+.wrap .dm{margin-top:230px}.a-saturn-v{left:4%;right:-60%;top:350px}.a-saturn-v+.wrap .dm{margin-top:max(190px,42vw)}.a-cargo-aircraft{width:116vw;right:-14vw;top:270px;height:72vw;-webkit-mask:linear-gradient(transparent,#000 30%,#000 72%,transparent);mask:linear-gradient(transparent,#000 30%,#000 72%,transparent)}.a-cargo-aircraft+.wrap .dm{margin-top:64vw}.a-airfoil-toolkit{left:4%;top:350px}.a-airfoil-toolkit+.wrap .dm{margin-top:170px}.a-windscreen{width:150px;right:2%;top:270px;height:190px}.a-windscreen+.wrap .dm{margin-top:210px}.a-ir-fault-detection{width:110vw;right:-36vw}}
 .detail{background:var(--bg2);border-top:1px solid var(--line);padding:clamp(48px,6vw,96px) var(--pad)}.detail>.wrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px clamp(40px,6vw,104px);align-items:start}
 .toc2{position:sticky;top:100px}.on li{border-left:1px solid var(--line2)}.on a{display:block;padding:8px 0 8px 18px;margin-left:-1px;border-left:1px solid transparent;font-size:15px;line-height:1.35;color:var(--mute);text-decoration:none;transition:color .2s,border-color .3s}.on a:hover,.on a.cur{color:var(--head)}.on a.cur{border-color:var(--blue)}
 .secs>section{margin-bottom:clamp(64px,7vw,112px);scroll-margin-top:24px}.secs>section:last-child{margin-bottom:0}.secs h2{font-size:clamp(34px,3.8vw,58px);line-height:1;margin-bottom:26px}
