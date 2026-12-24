@@ -30,12 +30,11 @@ linkBox.addEventListener('click', e => { if (e.target.closest('a')) setMenu(fals
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
 // the open menu covers the page, so keyboard focus leaving it closes it
 nav.addEventListener('focusout', e => { if (nav.classList.contains('open') && e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false); });
-matchMedia('(min-width: 821px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+matchMedia('(min-width: 1001px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
-/* ---- project filter: the URL wins, then the last choice ---- */
-const chips = $$('#chips [data-f]');
-if (chips.length) {
-  const items = $$('#index .row'), reset = $('#reset'), keys = chips.map(c => c.dataset.f);
+/* ---- windows opened from the menu. Selected work and the project index are written once in index.html; a case study fetches it from there the first time ---- */
+const wireIndex = () => {
+  const chips = $$('#chips [data-f]'), items = $$('#index .row'), reset = $('#reset'), keys = chips.map(c => c.dataset.f), pi = $('#pi');
   const filter = (k, save) => {
     if (!keys.includes(k)) k = 'all';
     chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === k));
@@ -43,16 +42,56 @@ if (chips.length) {
     reset.hidden = k === 'all';
     const n = items.filter(r => !r.hidden).length, name = chips[keys.indexOf(k)].firstChild.textContent;
     $('#count').textContent = k === 'all' ? `Showing all ${n} projects` : `Showing ${n} of ${items.length} projects: ${name}`;
-    if (!save) return;
-    try { localStorage.setItem('pf-filter', k); } catch (e) {}
-    try { const u = new URL(location.href); k === 'all' ? u.searchParams.delete('type') : u.searchParams.set('type', k); history.replaceState(null, '', u); } catch (e) {}
+    if (save) try { localStorage.setItem('pf-filter', k); } catch (e) {}
   };
   chips.forEach(c => c.addEventListener('click', () => filter(c.dataset.f, true)));
   reset.addEventListener('click', () => { filter('all', true); chips[0].focus(); });
-  let start = new URLSearchParams(location.search).get('type');
-  if (!start) try { start = localStorage.getItem('pf-filter'); } catch (e) {}
+  let start; try { start = localStorage.getItem('pf-filter'); } catch (e) {}
   filter(start || 'all', false);
-}
+  $('#pix').addEventListener('click', () => pi.close());
+  pi.addEventListener('click', e => { if (e.target === pi) pi.close(); });
+  const pm = $('#pm');
+  $('#pmx').addEventListener('click', () => pm.close());
+  pm.addEventListener('click', e => { if (e.target === pm) pm.close(); });
+};
+let indexReady;
+const getIndex = () => indexReady ||= $('#pi') ? Promise.resolve(wireIndex()) : fetch(root + 'index.html').then(r => { if (!r.ok) throw r; return r.text(); }).then(t => {
+  const d = new DOMParser().parseFromString(t, 'text/html'), at = u => /^(https?:|mailto:|#|\/)/.test(u) ? u : root + u;
+  const fix = r => r.querySelectorAll('[src],[href],[data-full]').forEach(e => ['src', 'href', 'data-full'].forEach(k => { if (e.hasAttribute(k)) e.setAttribute(k, at(e.getAttribute(k))); })) || r.querySelectorAll('[srcset]').forEach(e => { e.srcset = e.getAttribute('srcset').split(', ').map(at).join(', '); });
+  ['wi', 'pi', 'pm', 'd2', 'd7'].forEach(id => { const e = d.getElementById(id); fix(e.content || e); document.body.append(document.adoptNode(e)); });
+  wireIndex();
+});
+// the contact window is made from the footer, so contact details are written in one place
+const getContact = () => {
+  if ($('#ci')) return;
+  const d = document.createElement('dialog'), f = $('#contact .wrap').cloneNode(true), h = $('h2', f), p = document.createElement('p');
+  d.id = 'ci'; d.className = 'win gl'; d.setAttribute('aria-labelledby', 'cih');
+  d.innerHTML = '<div class="pi-top"><div><h2 id="cih">Contact</h2></div><button type="button" class="x" data-close>Close</button></div><div class="pi-in"></div>';
+  p.className = 'lead'; p.textContent = h.textContent; h.replaceWith(p);
+  f.querySelectorAll('.rv, .in, .wait').forEach(e => { e.classList.remove('rv', 'in', 'wait'); e.style.removeProperty('--d'); });
+  $('.pi-in', d).append(...f.children); document.body.append(d);
+};
+const openWin = id => (id === 'ci' ? Promise.resolve(getContact()) : getIndex()).then(() => { setMenu(false); const w = $('#' + id); w.showModal(); $('.pi-in', w).scrollTop = 0; });
+document.addEventListener('click', e => { // Close button, or a click outside the window
+  const w = e.target.closest('.win');
+  if (w && (e.target === w || e.target.closest('[data-close]'))) w.close();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]');
+  if (b) getIndex().then(() => {
+    const t = document.getElementById(b.dataset.d);
+    $('#pmc').textContent = t.dataset.cat; $('#pmt').textContent = t.dataset.title; $('#pmm').textContent = t.dataset.meta;
+    $('#pmb').replaceChildren(t.content.cloneNode(true));
+    $('#pm').showModal(); $('.pm-in').scrollTop = 0;
+  });
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-win]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); openWin(a.dataset.win).catch(() => { location.href = a.href; }); // no fetch (page opened from disk): the home page opens it instead
+});
+if ($('#pi') && location.hash === '#projects') openWin('pi');
+else addEventListener('load', () => setTimeout(() => getIndex().catch(() => { indexReady = null; }), 1200)); // ready before it is asked for
 
 /* ---- video: nothing is fetched until it is nearly on screen ---- */
 const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.preload = 'metadata'; vio.unobserve(e.target); } }), { rootMargin: '200px' });
@@ -71,7 +110,7 @@ const step = d => { ix = (ix + d + set.length) % set.length; show(); };
 document.addEventListener('click', e => {
   const b = e.target.closest('.zoom');
   if (!b) return;
-  set = $$('.zoom', b.closest('.case, .cadgrid, .pg')); ix = set.indexOf(b);
+  set = $$('.zoom', b.closest('.case, .pg')); ix = set.indexOf(b);
   show(); lb.showModal(); $('#lbx').focus();
   $('#lbp').hidden = $('#lbn').hidden = set.length < 2;
 });
@@ -81,24 +120,9 @@ $('#lbx').addEventListener('click', () => lb.close());
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('keydown', e => { if (set.length > 1) { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); } });
 
-/* ---- project details ---- */
-const pm = $('#pm');
-if (pm) {
-  $('#index').addEventListener('click', e => {
-    const b = e.target.closest('button.more');
-    if (!b) return;
-    const t = document.getElementById(b.dataset.d);
-    $('#pmc').textContent = t.dataset.cat; $('#pmt').textContent = t.dataset.title; $('#pmm').textContent = t.dataset.meta;
-    $('#pmb').replaceChildren(t.content.cloneNode(true));
-    pm.showModal(); $('.pm-in').scrollTop = 0;
-  });
-  $('#pmx').addEventListener('click', () => pm.close());
-  pm.addEventListener('click', e => { if (e.target === pm) pm.close(); });
-}
-
 /* ---- copy email ---- */
-const cp = $('#copy');
-cp.addEventListener('click', async () => {
+document.addEventListener('click', async e => {
+  const cp = e.target.closest('.copy'); if (!cp) return;
   try { await navigator.clipboard.writeText('ssharma19_be24@thapar.edu'); cp.textContent = 'Copied'; }
   catch (e) { cp.textContent = 'Select it'; }
   setTimeout(() => { cp.textContent = 'Copy'; }, 2000);
@@ -119,7 +143,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   });
   indicate();
 }), { rootMargin: '-40% 0px -55% 0px' });
-if (links.length) $$('#top, #results, #about, #work, #projects, #capabilities, #experience, #exploring, #contact').forEach(s => spy.observe(s));
+if (links.length) $$('#top, #results, #about, #work, #more, #capabilities, #experience, #exploring, #contact').forEach(s => spy.observe(s));
 document.fonts?.ready.then(indicate); addEventListener('resize', indicate);
 const toc = $$('.on a');
 const spy2 = new IntersectionObserver(es => es.forEach(e => {
@@ -129,7 +153,7 @@ if (toc.length) $$('.secs > section').forEach(s => spy2.observe(s));
 
 /* ---- scroll-linked motion: one rAF, reads first, then writes ---- */
 const prog = $('#prog'), stage = $('[data-explode]'), climb = $('.climb'), line = $('.tl ol');
-const stops = line ? $$('li', line) : [];
+const filmBox = $('.film'), stops = line ? $$('li', line) : [];
 let tick = false;
 function frame() {
   tick = false;
@@ -137,6 +161,7 @@ function frame() {
   const rs = stage?.getBoundingClientRect(), rc = climb?.getBoundingClientRect(), rl = line?.getBoundingClientRect();
   prog.style.transform = `scaleX(${clamp(y / max)})`;
   nav.classList.toggle('solid', y > 24);
+  if (filmBox) nav.dataset.on = filmBox.getBoundingClientRect().bottom <= vh * .36 ? 'page' : y > vh * .3 ? 'low' : 'film'; // clear over the film, then solid
   if (rs) { // assembled as it enters, fully staged once it reaches the middle of the screen
     const t = still ? 1 : clamp((vh * .82 - rs.top - rs.height * .3) / (vh * .5)), k = 1 - t * t * (3 - 2 * t);
     stage.style.setProperty('--k', k.toFixed(4));
@@ -166,7 +191,9 @@ if (film) {
   const load = () => {
     if (film.src || calm.matches || navigator.connection?.saveData) return;
     film.muted = true; film.preload = 'auto';
-    film.src = film.dataset[matchMedia('(max-aspect-ratio: 4/5)').matches ? 'tall' : 'wide'];
+    const name = film.dataset[matchMedia('(max-aspect-ratio: 4/5)').matches ? 'tall' : 'wide'];
+    film.src = film.canPlayType('video/mp4; codecs="av01.0.08M.10"') ? name.replace('.mp4', '-av1.mp4') : name; // the AV1 copy is half the size
+    film.addEventListener('error', () => { if (film.src.includes('-av1')) { film.src = name; sync(); } }, { once: true });
     film.addEventListener('playing', () => { film.classList.add('on'); filmB.hidden = false; }, { once: true });
     film.addEventListener('play', label);
     film.addEventListener('pause', () => { label(); setTimeout(sync, 400); }); // browsers sometimes pause background video themselves: pick it up again
@@ -199,7 +226,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
   const t = e.target; io.unobserve(t);
   t.classList.add('in'); t.classList.remove('wait', 'wait-b');
-  setTimeout(() => { t.classList.remove('rv', 'rv-c', 'rv-l', 'in'); t.style.removeProperty('--d'); }, 2400);
+  setTimeout(() => { t.classList.remove('rv', 'rv-c', 'rv-l', 'in'); t.style.removeProperty('--d'); }, 1200);
   if (t.dataset.count) count(t);
 }), { rootMargin: '0px 0px -9% 0px', threshold: 0 });
 const watch = (sel, cls) => $$(sel).forEach(el => {
@@ -207,7 +234,7 @@ const watch = (sel, cls) => $$(sel).forEach(el => {
   el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el), 5));
   el.classList.add(cls); io.observe(el);
 });
-watch('main h2, main .sec-h > p, .big, .loop li, .toc li, .case .ch > *, .hangar .ch, .rows > div, .flow li, .nums > div, .blk, .su2, .also div, .caps > div, .tl li, .cert, .exp li, .end, .dc > p, .pl li, .tw, .foot h2, .foot .req, .foot .cta, .ct > div, .facts li, .cadgrid figcaption', 'rv');
+watch('main h2, main .sec-h > p, .big, .loop li, .toc li, .case .ch > *, .hangar .ch, .rows > div, .flow li, .nums > div, .blk, .su2, .caps > div, .tl li, .cert, .exp li, .end, .dc > p, .pl li, .tw, .foot h2, .foot .req, .foot .cta, .ct > div, .facts li, .more-l li', 'rv');
 watch('main figure:not(.stage):not(.hero-fig) > .zoom, .vid video', 'rv-c');
 watch('.sh', 'rv-l');
 watch('svg .dl:not(.scrub)', 'wait'); watch('.val', 'wait-b');
